@@ -61,6 +61,30 @@ db.exec(`
   );
 `)
 
+const adminNome = process.env.ADMIN_NOME
+const adminUtilizador = process.env.ADMIN_UTILIZADOR?.trim().toLowerCase()
+const adminSenha = process.env.ADMIN_SENHA
+
+if (adminNome && adminUtilizador && adminSenha) {
+  const senhaHash = bcrypt.hashSync(adminSenha, 12)
+
+  const existente = db.prepare(
+    'SELECT id FROM funcionarios WHERE utilizador = ?'
+  ).get(adminUtilizador)
+
+  if (existente) {
+    db.prepare(`
+      UPDATE funcionarios
+      SET nome = ?, senha_hash = ?, perfil = 'Administrador', ativo = 1
+      WHERE utilizador = ?
+    `).run(adminNome, senhaHash, adminUtilizador)
+  } else {
+    db.prepare(`
+      INSERT INTO funcionarios (nome, utilizador, senha_hash, perfil)
+      VALUES (?, ?, ?, 'Administrador')
+    `).run(adminNome, adminUtilizador, senhaHash)
+  }
+}
 app.get('/api/estado', (req, res) => {
   res.json({
     funcionamento: 'SUMBE DIGITAL',
