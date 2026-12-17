@@ -7,7 +7,7 @@ const bcrypt = require('bcryptjs')
 const crypto = require('crypto')
 const fs = require('fs')
 const path = require('path')
-
+app.use(express.static(path.join(__dirname, 'dist')))
 const app = express()
 
 const db = new Database(path.join(__dirname, 'sumbe-digital.db'))
@@ -285,7 +285,8 @@ app.patch('/api/pedidos/:referencia', exigirAdministrador, (req, res) => {
     })
   }
 })
-app.listen(3001, '127.0.0.1', () => {
-  console.log('SUMBE DIGITAL: servidor iniciado.')
-  console.log('Endereço: http://localhost:3001')
+const PORT = process.env.PORT || 3001
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`SUMBE DIGITAL iniciado na porta ${PORT}`)
 })
