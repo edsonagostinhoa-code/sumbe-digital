@@ -7,9 +7,9 @@ const bcrypt = require('bcryptjs')
 const crypto = require('crypto')
 const fs = require('fs')
 const path = require('path')
-app.use(express.static(path.join(__dirname, 'dist')))
-const app = express()
 
+const app = express()
+app.use(express.static(path.join(__dirname, 'dist')))
 const db = new Database(path.join(__dirname, 'sumbe-digital.db'))
 
 const ficheiroSegredo = path.join(__dirname, '.session-secret')
