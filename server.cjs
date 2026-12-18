@@ -188,7 +188,7 @@ app.post('/api/logout', (req, res) => {
 function exigirAdministrador(req, res, next) {
   if (
     !req.session.funcionario ||
-    req.session.funcionario.perfil !== 'administrador'
+    String(req.session.funcionario.perfil || '').trim().toLowerCase() !== 'administrador'
   ) {
     return res.status(401).json({
       erro: 'Acesso reservado ao administrador.'
