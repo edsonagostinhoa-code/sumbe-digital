@@ -373,7 +373,11 @@ async function enviarPedido(e) {
 
         {pagina === 'inicio' && (
           <section className="destaque">
-
+<img
+  src="/imagens/atendimento.png"
+  alt="Atendimento da Administração Municipal do Sumbe"
+  className="imagem-destaque"
+/>
            
 
 <span style={{
