@@ -765,17 +765,29 @@ async function enviarPedido(e) {
             <h1>Consultar Pedido</h1>
             <p>Introduza o número de referência para acompanhar o seu pedido.</p>
 
-            <form
-              onSubmit={(e) => {
-                e.preventDefault()
+           <form
+  onSubmit={async (e) => {
+    e.preventDefault()
 
-                const encontrado = pedidos.find(
-                  p => p.referencia.toUpperCase() === referenciaConsulta.trim().toUpperCase()
-                )
+    try {
+      const resposta = await fetch(
+        `/api/pedidos/${encodeURIComponent(referenciaConsulta.trim().toUpperCase())}`
+      )
 
-                setResultadoConsulta(encontrado || false)
-              }}
-            >
+      const resultado = await resposta.json()
+
+      if (!resposta.ok) {
+        setResultadoConsulta(false)
+        return
+      }
+
+      setResultadoConsulta(resultado)
+
+    } catch (erro) {
+      window.alert('Não foi possível consultar o pedido. Verifique a ligação e tente novamente.')
+    }
+  }}
+>
               <label>Número de referência</label>
 
               <input
@@ -797,11 +809,7 @@ async function enviarPedido(e) {
               <div className="referencia">
                 <h2>Pedido encontrado!</h2>
                 <p><strong>Referência:</strong> {resultadoConsulta.referencia}</p>
-                <p><strong>Nome:</strong> {resultadoConsulta.nome}</p>
-                <p><strong>Serviço:</strong> {resultadoConsulta.servico}</p>
-                <p><strong>Data pretendida:</strong> {resultadoConsulta.data}</p>
-                <p><strong>Horário:</strong> {resultadoConsulta.horario}</p>
-        <p><strong>Estado do pedido:</strong> {resultadoConsulta.estado || 'Registado'}</p>
+<p><strong>Estado do pedido:</strong> {resultadoConsulta.estado || 'Registado'}</p>
               </div>
             )}
 

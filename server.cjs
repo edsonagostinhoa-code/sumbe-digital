@@ -240,7 +240,33 @@ app.post('/api/pedidos', (req, res) => {
     })
   }
 })
+// CONSULTAR ESTADO DO PEDIDO PELO CIDADÃO
+app.get('/api/pedidos/:referencia', (req, res) => {
+  try {
+    const referencia = String(req.params.referencia || '')
+      .trim()
+      .toUpperCase()
 
+    const pedido = db.prepare(`
+      SELECT referencia, estado
+      FROM pedidos
+      WHERE referencia = ?
+    `).get(referencia)
+
+    if (!pedido) {
+      return res.status(404).json({
+        erro: 'Pedido não encontrado.'
+      })
+    }
+
+    res.json(pedido)
+
+  } catch (erro) {
+    res.status(500).json({
+      erro: 'Não foi possível consultar o pedido.'
+    })
+  }
+})
 // CONSULTAR PEDIDOS NO PAINEL ADMINISTRATIVO
 app.get('/api/pedidos', exigirAdministrador, (req, res) => {
   try {
