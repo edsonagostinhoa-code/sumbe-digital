@@ -362,7 +362,9 @@ footer small {
 }
 
 /* TELEMÓVEIS */
-
+.imagem-destaque {
+  display: none;
+}
 @media (max-width: 650px) {
   .cabecalho {
     flex-direction: column;
